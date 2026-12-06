@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Singh | Mechanical Engineer</title>
+  <meta name="description" content="Portfolio of Aditya Singh — Mechanical Engineering undergraduate working on vibration and dynamics, robotics, and UAV systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --dark-bg: #0f172a;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: var(--font-sans); }
+    body { background: var(--gray-50); color: var(--text-primary); overflow-x: hidden; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .font-display { font-family: var(--font-display); }
+    .font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; }
+    img { display: block; max-width: 100%; }
+
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      border-bottom: 1px solid var(--gray-200);
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      transition: box-shadow 0.2s;
+    }
+    .navbar.scrolled { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .nav-btn { font-size: 14px; font-weight: 500; color: #64748b; transition: color 0.15s; white-space: nowrap; }
+    .nav-btn:hover, .nav-btn.active { color: var(--primary); }
+    .nav-btn.active { font-weight: 600; }
+    .nav-icons { display: flex; align-items: center; gap: 10px; }
+    .icon-link {
+      width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center;
+      color: #475569; transition: background 0.15s, color 0.15s;
+    }
+    .icon-link:hover { background: var(--primary); color: #fff; }
+
+    .hero { background: var(--dark-bg); color: #f8fafc; text-align: center; padding: 112px 20px 76px; }
+    .hero-inner { max-width: 900px; margin: 0 auto; }
+    .portrait-wrap {
+      width: 280px; height: 330px; margin: 0 auto 28px;
+      border: 4px solid var(--primary); background: #1e293b;
+      box-shadow: 0 8px 24px rgba(59,130,246,0.3); overflow: hidden;
+    }
+    .portrait-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .greeting { color: var(--primary); font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 10px; }
+    .tagline { color: var(--primary); font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+    .bio { max-width: 700px; margin: 0 auto 32px; color: var(--gray-400); font-size: 16px; line-height: 1.65; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+      padding: 12px 28px; border-radius: 8px; background: var(--primary); color: #fff;
+      font-size: 14px; font-weight: 600; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.4); }
+    .btn-outline-light {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+      padding: 12px 28px; border-radius: 8px; border: 2px solid var(--gray-400);
+      color: #fff; font-size: 14px; font-weight: 600; transition: all 0.2s;
+    }
+    .btn-outline-light:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+    .btn-outline-blue {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+      padding: 12px 28px; border-radius: 8px; border: 2px solid var(--primary);
+      color: var(--primary); font-size: 14px; font-weight: 600; transition: all 0.2s;
+    }
+    .btn-outline-blue:hover { background: var(--primary); color: #fff; }
+    .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+    .meta-tag { border-radius: 12px; padding: 5px 12px; font-size: 13px; font-weight: 500; background: var(--gray-100); color: var(--primary); }
+    .meta-tag.accent { background: var(--primary); color: #fff; }
+
+    .section { padding: 64px 20px; }
+    .section-white { background: #fff; }
+    .section-slate { background: var(--gray-50); }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .container-narrow { max-width: 1000px; margin: 0 auto; }
+    .section-heading {
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; margin-bottom: 40px; text-align: center;
+    }
+    .section-heading .line { height: 1px; max-width: 150px; flex: 1; background: var(--gray-200); }
+
+    .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; align-items: stretch; }
+    .tech-card {
+      grid-column: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 20px; border-radius: 16px; border: 1px solid var(--gray-200);
+      background: var(--gray-100); font-size: 15px; font-weight: 500; transition: all 0.2s;
+    }
+    .tech-card:hover { transform: translateY(-2px); border-color: var(--primary); background: var(--primary); color: #fff; }
+    .tech-badge {
+      width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .skill-pill {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      border-radius: 999px; border: 1px solid var(--gray-200); background: var(--gray-100);
+      padding: 10px 12px; font-size: 12px; font-weight: 500; transition: all 0.2s;
+    }
+    .skill-pill:hover { transform: translateY(-2px); border-color: var(--primary); background: var(--primary); color: #fff; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .project-card {
+      display: flex; flex-direction: column; overflow: hidden; border-radius: 12px;
+      border: 1px solid var(--gray-200); background: #fff; text-align: left; transition: all 0.3s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .project-media { position: relative; height: 210px; width: 100%; overflow: hidden; background: #0f172a; }
+    .project-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .project-card:hover .project-media img { transform: scale(1.05); }
+    .project-overlay {
+      position: absolute; inset: 0; background: rgba(59,130,246,0.9);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 17px; font-weight: 600; opacity: 0; transition: opacity 0.25s;
+    }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .project-body h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .project-body p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px; }
+    .project-time { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--primary); margin-bottom: 10px; }
+    .project-link { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 12px; display: inline-block; }
+    .project-link:hover { text-decoration: underline; }
+    .tag-list { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+    .tag { border-radius: 12px; background: var(--gray-100); padding: 4px 12px; font-size: 12px; font-weight: 500; color: var(--primary); }
+
+    .page-header { position: relative; overflow: hidden; background: var(--dark-bg); color: #f8fafc; text-align: center; padding: 116px 20px 52px; }
+    .page-header-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at top, rgba(59,130,246,0.22), transparent 65%); }
+    .page-header h1 { position: relative; font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 800; color: #fff; }
+    .page-header p { position: relative; max-width: 640px; margin: 12px auto 0; color: var(--gray-400); font-size: 15px; }
+
+    .year-toggle { display: flex; align-items: center; gap: 16px; width: 100%; margin-bottom: 28px; padding: 6px 10px; border-radius: 8px; transition: background 0.15s; }
+    .year-toggle:hover { background: var(--gray-100); }
+    .year-label { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--primary); }
+    .year-line { height: 2px; flex: 1; background: var(--gray-200); }
+    .year-caret { width: 10px; height: 10px; border-right: 2px solid var(--primary); border-bottom: 2px solid var(--primary); transform: rotate(45deg); transition: transform 0.2s; }
+    .year-caret.collapsed { transform: rotate(-45deg); }
+
+    .exp-section { background: linear-gradient(to bottom, #eff6ff, #f1f5f9, #f8fafc); border-bottom: 1px solid #dbeafe; padding: 64px 20px; }
+    .exp-list { display: flex; flex-direction: column; gap: 24px; }
+    .exp-card {
+      background: #fff; border: 1px solid #dbeafe; border-left: 4px solid var(--primary);
+      border-radius: 16px; padding: 26px; box-shadow: 0 4px 20px rgba(15,23,42,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .exp-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(59,130,246,0.12); }
+    .exp-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .exp-role { font-size: 20px; font-weight: 700; color: var(--text-primary); }
+    .exp-org { font-size: 16px; font-weight: 700; color: var(--primary-dark); margin-top: 2px; }
+    .exp-badge { font-family: var(--font-mono); background: #eff6ff; color: var(--primary-dark); border-radius: 8px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+    .exp-loc { font-size: 14px; font-weight: 500; color: var(--text-secondary); margin: 6px 0 14px; }
+    .exp-bullets { padding-left: 20px; color: var(--gray-600); font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
+
+    .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .edu-card { background: var(--gray-50); border: 1px solid var(--gray-200); border-top: 3px solid var(--primary); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .cert-section { background: linear-gradient(to bottom, #f1f5f9, rgba(226,232,240,0.5)); padding: 56px 20px; }
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .white-card { background: #fff; border: 1px solid var(--gray-200); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .cta-section { background: var(--dark-bg); color: #f8fafc; text-align: center; padding: 64px 20px; }
+    .cta-section h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; color: #fff; margin-bottom: 14px; }
+    .cta-section p { max-width: 680px; margin: 0 auto 28px; color: var(--gray-400); font-size: 17px; }
+    footer { border-top: 1px solid var(--gray-200); background: var(--gray-50); padding: 32px 20px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--text-secondary); font-size: 14px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a:hover { color: var(--primary); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(2,6,23,0.82); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 16px; max-width: 920px; width: 100%; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--gray-200); background: var(--gray-50); }
+    .modal-close { width: 36px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1; display: grid; place-items: center; font-size: 18px; color: #334155; }
+    .modal-close:hover { background: #e2e8f0; }
+    .modal-body { padding: 24px; overflow-y: auto; }
+    .gallery-img-wrap { background: var(--gray-100); border-radius: 12px; padding: 10px; height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .gallery-img-wrap img { max-height: 100%; width: auto; object-fit: contain; }
+    .thumb-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .thumb-btn { width: 88px; height: 58px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; background: var(--gray-100); }
+    .thumb-btn.active { border-color: var(--primary); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    .resume-sheet { background: #fff; max-width: 820px; margin: 0 auto; padding: 36px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; color: #0f172a; line-height: 1.5; }
+    .resume-sheet h3 { font-size: 14px; font-weight: 700; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin: 16px 0 8px; }
+    .resume-sheet ul { padding-left: 18px; margin-top: 4px; }
+    .resume-link { color: var(--primary-dark); font-weight: 600; }
+    .resume-link:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+    @media (max-width: 960px) { .projects-grid, .edu-grid, .cert-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .projects-grid, .edu-grid, .cert-grid, .ref-grid { grid-template-columns: 1fr; } .portrait-wrap { width: 190px; height: 220px; } }
+    @media print {
+      .no-print { display: none !important; }
+      .modal-backdrop { position: static; background: #fff; padding: 0; display: block !important; }
+      .modal-box { max-height: none; box-shadow: none; border-radius: 0; }
+      .resume-sheet { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar no-print" id="navbar">
+    <div class="nav-inner">
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-btn active" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="projects">Projects</button>
+        <button class="nav-btn" id="open-resume-nav">Resume</button>
+        <button class="nav-btn" data-nav="experience">Experience</button>
+      </nav>
+      <div class="nav-icons">
+        <a class="icon-link" href="https://linkedin.com/in/aditya-singh-476b54299" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:omadityasingh137@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="no-print">
+    <div id="view-home">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="portrait-wrap">
+            <img src="assets/img1.webp" alt="Aditya Singh" />
+          </div>
+          <p class="greeting">Hi, I'm</p>
+          <h1>Aditya Singh</h1>
+          <p class="tagline">Mechanical Engineer · Vibration &amp; Dynamics</p>
+          <p class="bio">Final-year B.Tech || Research at IIT Kanpur &amp; IIT Bhubaneswar || AI &amp; Software Engineering Intern at DCS AI || Madan Mohan Malaviya University of Technology Gorakhpur</p>
+          <div class="cta-row">
+            <button class="btn-primary" data-nav="projects">Explore My Projects →</button>
+            <button class="btn-outline-light" id="hero-download-resume">Download Resume</button>
+          </div>
+          <div class="hero-meta">
+            <span class="meta-tag">B.Tech 2027</span>
+            <span class="meta-tag accent">Open to Internships</span>
+            <span class="meta-tag">Research Positions</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white">
+        <div class="container">
+          <h2 class="section-heading"><span class="line"></span><span>Tech Stack</span><span class="line"></span></h2>
+          <div class="tech-grid" id="tech-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-slate">
+        <div class="container">
+          <h2 class="section-heading"><span class="line"></span><span>Featured Work</span><span class="line"></span></h2>
+          <div class="projects-grid" id="featured-grid" style="margin-bottom:44px"></div>
+          <div style="text-align:center">
+            <button class="btn-outline-blue" data-nav="projects">View All Projects →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-projects" class="hidden">
+      <section class="page-header">
+        <div class="page-header-glow"></div>
+        <h1>My Projects</h1>
+      </section>
+      <section class="section section-white">
+        <div class="container" id="projects-by-year"></div>
+      </section>
+    </div>
+
+    <div id="view-experience" class="hidden">
+      <section class="page-header">
+        <div class="page-header-glow"></div>
+        <h1>Experience &amp; Education</h1>
+        <p>Research fellowships at IIT Kanpur and IIT Bhubaneswar alongside AI and software engineering experience.</p>
+      </section>
+
+      <section class="exp-section">
+        <div class="container-narrow">
+          <h2 class="section-heading"><span class="line" style="background:#bfdbfe"></span><span>Experience</span><span class="line" style="background:#bfdbfe"></span></h2>
+          <div class="exp-list" id="experience-list"></div>
+        </div>
+      </section>
+
+      <section class="section section-white" style="border-bottom:1px solid var(--gray-200)">
+        <div class="container-narrow">
+          <h2 class="section-heading"><span class="line"></span><span>Education</span><span class="line"></span></h2>
+          <div class="edu-grid" id="education-grid"></div>
+        </div>
+      </section>
+
+      <section class="cert-section">
+        <div class="container-narrow">
+          <h2 class="section-heading"><span class="line" style="background:#cbd5e1"></span><span>Certificates</span><span class="line" style="background:#cbd5e1"></span></h2>
+          <div class="cert-grid" id="certificates-grid"></div>
+          <h2 class="section-heading" style="margin-top:56px"><span class="line" style="background:#cbd5e1"></span><span>References</span><span class="line" style="background:#cbd5e1"></span></h2>
+          <div class="ref-grid" id="references-grid"></div>
+          <p style="margin-top:32px;text-align:center;font-size:14px;color:var(--text-secondary)">Transcripts and certificates available on request.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="no-print">
+    <section class="cta-section">
+      <h2>Let's Build Something Amazing</h2>
+      <p>Open to research internships and projects in vibration and dynamics, robotics and automation, and UAV systems</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="mailto:omadityasingh137@gmail.com">Get In Touch</a>
+        <a class="btn-outline-light" href="https://linkedin.com/in/aditya-singh-476b54299" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+      </div>
+    </section>
+    <footer>
+      <div class="footer-inner">
+        <p>© 2026 Aditya Singh. Engineered with passion.</p>
+        <div class="footer-links">
+          <a href="https://linkedin.com/in/aditya-singh-476b54299" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:omadityasingh137@gmail.com">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop no-print" id="project-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <p class="font-mono-num" id="pm-meta" style="font-size:12px;font-weight:600;color:var(--primary)"></p>
+          <h2 id="pm-title" style="font-size:20px;font-weight:700"></h2>
+        </div>
+        <button class="modal-close" id="pm-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="gallery-img-wrap"><img id="pm-img" alt="" /></div>
+        <p id="pm-caption" style="margin-top:8px;font-size:12px;font-weight:500;color:var(--text-secondary)"></p>
+        <div class="thumb-row" id="pm-thumbs"></div>
+        <p id="pm-desc" style="margin-top:16px;font-size:15px;line-height:1.7;color:#475569"></p>
+        <div id="pm-tags" class="tag-list" style="margin-top:14px"></div>
+        <div id="pm-link-wrap" style="margin-top:18px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resume-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:960px" onclick="event.stopPropagation()">
+      <div class="modal-head no-print">
+        <strong class="font-display" style="font-size:14px">Resume — Aditya Singh</strong>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn-primary" style="min-height:36px;padding:8px 14px;font-size:12px" id="modal-download-pdf">Download PDF</button>
+          <button class="btn-outline-blue" style="min-height:36px;padding:8px 14px;font-size:12px;border-width:1px" onclick="window.print()">Print</button>
+          <button class="modal-close" id="rm-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="modal-body" style="background:#e2e8f0">
+        <div class="resume-sheet">
+          <div style="text-align:center;border-bottom:1px solid #cbd5e1;padding-bottom:10px">
+            <h2 style="font-size:24px;font-weight:700">Aditya Singh</h2>
+            <p style="font-size:12px;margin-top:4px;color:#334155">
+              <a class="resume-link" href="mailto:omadityasingh137@gmail.com">omadityasingh137@gmail.com</a> |
+              <a class="resume-link" href="mailto:2023051011@mmmut.ac.in">2023051011@mmmut.ac.in</a> |
+              +91-8756726647 |
+              <a class="resume-link" href="https://linkedin.com/in/aditya-singh-476b54299" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+          </div>
+          <p style="margin-top:10px;font-size:12px"><strong>Career Objective:</strong> Final-year Mechanical Engineering student with research experience at two IITs and an ongoing AI &amp; software engineering internship, specialized in vibration and modal analysis, active damping and robotic manipulators. Seeking robotics, automation and research roles in vibration and dynamics and UAV systems.</p>
+          <h3>Skills</h3>
+          <p style="font-size:12px"><strong>Core Engineering:</strong> Vibration and Modal Analysis, Active Damping, Machining Dynamics and Chatter, Finite Element Analysis, Control Stability Analysis<br/>
+          <strong>Robotics &amp; UAV:</strong> Forward/Inverse Kinematics, Trajectory Planning, PID Control (basic), ROS 2 (basic), Gazebo, RViz, URDF, ESP32, Sensors, UAV Flight Dynamics, Energy and Endurance Analysis<br/>
+          <strong>Software &amp; AI:</strong> Python, MATLAB, C++ (basic), OpenCV (basic), Git, Ubuntu / Linux, API Integration, Software Testing and QA<br/>
+          <strong>CAD &amp; Simulation:</strong> SolidWorks, Fusion 360, AutoCAD, ANSYS Workbench, ANSYS Mechanical APDL, MATLAB Simscape, FDM 3D Printing</p>
+          <h3>Work Experience</h3>
+          <div id="resume-exp"></div>
+          <h3>Relevant Projects</h3>
+          <div id="resume-proj"></div>
+          <h3>Education</h3>
+          <div id="resume-edu" style="font-size:12px"></div>
+          <h3>Certifications and Achievements</h3>
+          <ul id="resume-certs" style="font-size:12px"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RESUME_PDF_URI = "Aditya_Singh_Resume.pdf";
+    const TECH_TOOLS = [
+      { code: "Py", name: "Python", bg: "#3776ab" },
+      { code: "M", name: "MATLAB", bg: "#e0662b" },
+      { code: "AN", name: "ANSYS", bg: "#f5b61b", dark: true },
+      { code: "SW", name: "SolidWorks", bg: "#d33232" },
+      { code: "F3", name: "Fusion 360", bg: "#f58220" },
+      { code: "AC", name: "AutoCAD", bg: "#e51050" },
+      { code: "ROS", name: "ROS 2", bg: "#22314e" },
+      { code: "Gz", name: "Gazebo", bg: "#e8892b" },
+      { code: "CV", name: "OpenCV", bg: "#5c3ee8" },
+      { code: "ESP", name: "ESP32", bg: "#e7352c" },
+      { code: "Git", name: "Git", bg: "#f05032" },
+      { code: "Ub", name: "Ubuntu", bg: "#e95420" }
+    ];
+    const SKILLS = [
+      "Vibration & Modal Analysis", "Active Damping", "Machining Dynamics", "Chatter",
+      "Finite Element Analysis", "Control Stability", "Forward / Inverse Kinematics",
+      "Trajectory Planning", "PID Control", "MATLAB Simscape", "URDF", "RViz",
+      "FDM 3D Printing", "UAV Flight Dynamics", "Energy & Endurance",
+      "API Integration", "Software Testing & QA", "C++"
+    ];
+    const PROJECTS = [
+      {
+        id: "active-damping-milling",
+        title: "Active Damping in Milling Robots & Machine Tools",
+        shortTitle: "Active Damping in Milling Robots",
+        summary: "Inertial-actuator damping to suppress chatter in a FANUC milling robot, CNC and drilling machine",
+        description: "Evaluated the feasibility of active damping with an inertial actuator to suppress chatter vibrations in a milling robot (FANUC) and in machine tools (CNC and drilling machine), targeting better machining stability and surface finish. Presented the work as a research poster and technical report.",
+        timeframe: "May – Jul 2026",
+        institution: "IIT Kanpur · SURGE 2026",
+        year: "2026",
+        topics: ["Active Damping", "Chatter", "FANUC", "Vibration Analysis"],
+        previewTopics: ["Active Damping", "Vibration"],
+        featured: true,
+        gallery: [{ src: "assets/img2.webp", caption: "FANUC Milling Robot with Inertial Actuator & Impact Hammer Setup" }],
+        link: { label: "View certificate", url: "https://drive.google.com/file/d/1Lbbdl3Ul_sFLn4PiHJEurQuEUeXb95Ta/view?usp=sharing" }
+      },
+      {
+        id: "sub-250g-uav",
+        title: "Stability & Energy Analysis of Sub-250 g UAVs",
+        shortTitle: "Stability & Energy Analysis of Sub-250 g UAVs",
+        summary: "MATLAB flight dynamics and energy models for quadcopter vs bi-copter",
+        description: "Developing MATLAB models of flight dynamics, control stability and energy consumption for quadcopter and bi-copter UAVs in the sub-250 g class, comparing energy efficiency under different operating conditions to identify the more stable and endurance-efficient design.",
+        timeframe: "Jan 2026 – ongoing",
+        institution: "B.Tech Final Year Project",
+        year: "2026",
+        topics: ["MATLAB", "UAV", "Flight Dynamics", "Energy Analysis"],
+        previewTopics: ["UAV", "MATLAB"],
+        featured: true,
+        gallery: [{ src: "assets/img3.webp", caption: "Sub-250 g Bi-Copter & Quadcopter UAV Prototypes" }]
+      },
+      {
+        id: "ai-6dof-robotic-arm",
+        title: "AI-Based 6-DOF Robotic Arm for Autonomous Pick-and-Place",
+        shortTitle: "AI-Based 6-DOF Robotic Arm",
+        summary: "SolidWorks design, FDM printing, MATLAB kinematics and ESP32 control with AI object detection",
+        description: "Designed the arm in SolidWorks, fabricated it by FDM 3D printing and implemented forward and inverse kinematics in MATLAB. Integrated an ESP32 controller, sensors and actuators with AI-based object detection, validated through simulation and experiment.",
+        timeframe: "Dec 2025 – present",
+        year: "2026",
+        topics: ["SolidWorks", "ESP32", "Kinematics", "AI Vision"],
+        previewTopics: ["Manipulation", "Kinematics"],
+        featured: true,
+        gallery: [
+          { src: "assets/img4.webp", caption: "FDM 3D-Printed 6-DOF Robotic Arm Hardware Prototype" },
+          { src: "assets/img5.webp", caption: "MATLAB Forward Kinematics Pose & Frame Simulation" }
+        ],
+        link: { label: "View project", url: "https://drive.google.com/file/d/1z3i0q1CwFMTK-uHz6GpcelAclTsrn_6V/view?usp=sharing" }
+      },
+      {
+        id: "parametric-4dof-arm",
+        title: "Parametric CAD Design of a 4-DOF Pick-and-Place Arm",
+        shortTitle: "Parametric CAD Design of a 4-DOF Pick-and-Place Arm",
+        summary: "Designed a complete 4-DOF manipulator in Fusion 360 sized from workspace requirements",
+        description: "Designed a complete 4-DOF manipulator in Fusion 360 (links, joints, gripper) and determined link dimensions, joint locations and arm configuration from workspace requirements, as a foundation for kinematic analysis and prototyping.",
+        timeframe: "Nov 2025 – Apr 2026",
+        year: "2026",
+        topics: ["Fusion 360", "Parametric CAD", "Manipulator"],
+        previewTopics: ["Fusion 360", "CAD"],
+        featured: false,
+        gallery: [{ src: "assets/img6.webp", caption: "Fusion 360 4-DOF Manipulator CAD Assembly" }],
+        link: { label: "View project", url: "https://drive.google.com/file/d/1GukInqA9qYHucvAlz_pGlusPTnKygfKS/view?usp=sharing" }
+      },
+      {
+        id: "blade-disc-vibration",
+        title: "Blade Disc Vibration Analysis",
+        shortTitle: "Blade Disc Vibration Analysis",
+        summary: "Modal and harmonic response analysis in ANSYS Workbench and APDL for natural frequencies",
+        description: "Modelled a blade-disc assembly in SolidWorks and carried out modal and harmonic analysis in ANSYS Workbench and APDL to obtain natural frequencies and mode shapes, and evaluated its dynamic behaviour to improve structural reliability.",
+        timeframe: "May – Jul 2025",
+        institution: "IIT Bhubaneswar",
+        year: "2025",
+        topics: ["ANSYS", "Modal Analysis", "SolidWorks"],
+        previewTopics: ["ANSYS", "Modal Analysis"],
+        featured: false,
+        gallery: [
+          { src: "assets/img7.webp", caption: "ANSYS 2020 R2 3D Bladed Disc Finite Element Mesh" },
+          { src: "assets/img8.webp", caption: "ANSYS Modal Total Deformation Plot (2373.7 Hz)" }
+        ],
+        link: { label: "View project", url: "https://drive.google.com/file/d/1xRVOyq-lYRjjDOlTa_RW5_MhN7frcWFY/view?usp=sharing" }
+      }
+    ];
+    const EXPERIENCE = [
+      {
+        role: "AI & Software Engineering Intern",
+        org: "DCS AI Technologies India Pvt. Ltd.",
+        time: "Oct 2026 – present",
+        loc: "Six-month internship (1 Oct 2026 – 31 Mar 2027) · Hybrid",
+        bullets: [
+          "Contributing to real-world AI and software product initiatives across backend and API development, AI/model and third-party API integration, and automation.",
+          "Carrying out software testing and quality assurance: feature validation, test-case preparation, integration testing and release-readiness checks.",
+          "Documenting work and reporting technical progress to the engineering team while following company confidentiality and code-security practices."
+        ]
+      },
+      {
+        role: "Student Research Associate",
+        org: "Machine Tool Dynamics Laboratory, IIT Kanpur",
+        time: "May – Jul 2026",
+        loc: "SURGE 2026 · Supervisor: Prof. Mohit Law",
+        bullets: [
+          "Evaluated active damping with an inertial actuator to suppress chatter vibrations in a milling robot (FANUC) and in machine tools (CNC and drilling machine), targeting better machining stability and surface finish.",
+          "Applied vibration analysis methods to assess how effectively active damping reduces chatter during milling.",
+          "Gained exposure to machining process dynamics and the vibration factors that govern surface finish and part quality.",
+          "Prepared a research poster and technical report presenting the work."
+        ]
+      },
+      {
+        role: "Research Intern",
+        org: "School of Mechanical Sciences, IIT Bhubaneswar",
+        time: "May – Jul 2025",
+        loc: "Supervisor: Dr. Rahul Kumar, Assistant Professor",
+        bullets: [
+          "Developed 3D models of a bladed disc system in SolidWorks and generated and refined the finite element mesh for vibration and modal analysis.",
+          "Performed modal and harmonic response analyses in ANSYS Workbench and Mechanical APDL to determine natural frequencies and mode shapes and identify critical vibration characteristics.",
+          "Commended by the supervisor for analytical thinking and for independently resolving modelling and simulation challenges."
+        ]
+      }
+    ];
+    const EDUCATION = [
+      { degree: "B.Tech, Mechanical Engineering", inst: "Minor: Data Science · Madan Mohan Malaviya University of Technology, Gorakhpur", period: "2023 – 2027", result: "CGPA 7.28 / 10 (after six semesters)" },
+      { degree: "Class XII", inst: "Co-operative Inter College Pipraich, Gorakhpur · UP Board", period: "2022", result: "75.2% · First Division with Honours" },
+      { degree: "Class X", inst: "Co-operative Inter College Pipraich, Gorakhpur · UP Board", period: "2020", result: "77.16%" }
+    ];
+    const CERTIFICATES = [
+      { title: "SURGE 2026 Completion Certificate", issuer: "IIT Kanpur · 11 May – 10 Jul 2026", url: "https://drive.google.com/file/d/1Lbbdl3Ul_sFLn4PiHJEurQuEUeXb95Ta/view?usp=sharing" },
+      { title: "Summer Internship Certificate", issuer: "School of Mechanical Sciences, IIT Bhubaneswar · 2025", url: "https://drive.google.com/file/d/1voYkJe6Pq82jjk2BDDxENOOOLqWLMDlZ/view?usp=sharing" },
+      { title: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate", issuer: "Oracle University · Oct 2025 · valid until Oct 2027" },
+      { title: "Fusion 360 Essentials", issuer: "SourceCAD · Oct 2025", url: "https://drive.google.com/file/d/1nli0ZSRc7FSetCtbvGp9SjFOPK2upKfA/view?usp=sharing" },
+      { title: "Physical Modeling using Simscape on MATLAB", issuer: "Skill-Lync", url: "https://drive.google.com/file/d/1gCTiHuk0lTZQ4WOyB_85RoemT88MnGqD/view?usp=sharing" },
+      { title: "Executive Member", issuer: "Society of Automotive Engineers (SAE), Drone IoT Club and Robotics Club, Madan Mohan Malaviya University of Technology Gorakhpur" }
+    ];
+
+    document.getElementById("tech-grid").innerHTML =
+      TECH_TOOLS.map(t => `<div class="tech-card"><span class="tech-badge" style="background:${t.bg};${t.dark ? "color:#0f172a" : ""}">${t.code}</span><span>${t.name}</span></div>`).join("") +
+      SKILLS.map(s => `<div class="skill-pill">${s}</div>`).join("");
+
+    const featuredIds = ["ai-6dof-robotic-arm", "sub-250g-uav", "active-damping-milling"];
+    document.getElementById("featured-grid").innerHTML = featuredIds.map(id => {
+      const p = PROJECTS.find(x => x.id === id);
+      return `<button class="project-card" onclick="goProject('${p.id}')">
+        <div class="project-media"><img src="${p.gallery[0].src}" alt="${p.title}" /><div class="project-overlay">View Project →</div></div>
+        <div class="project-body">
+          <h3>${p.shortTitle}</h3>
+          <p>${p.summary}</p>
+          <div class="tag-list">${p.previewTopics.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+      </button>`;
+    }).join("");
+
+    const expanded = { "2026": true, "2025": true };
+    function renderProjects() {
+      document.getElementById("projects-by-year").innerHTML = ["2026", "2025"].map(yr => {
+        const list = PROJECTS.filter(p => p.year === yr);
+        return `<div style="margin-bottom:44px">
+          <button class="year-toggle" onclick="toggleYear('${yr}')">
+            <span class="year-label">${yr}</span><span class="year-line"></span>
+            <span class="year-caret ${expanded[yr] ? "" : "collapsed"}"></span>
+          </button>
+          <div class="projects-grid ${expanded[yr] ? "" : "hidden"}">
+            ${list.map(p => `<article class="project-card" id="${p.id}">
+              <button class="project-media" onclick="openProjectModal('${p.id}')" style="height:220px">
+                <img src="${p.gallery[0].src}" alt="${p.title}" />
+              </button>
+              <div class="project-body">
+                <h3>${p.title}</h3>
+                <p>${p.description}</p>
+                <p class="project-time">${p.timeframe}${p.institution ? " · " + p.institution : ""}</p>
+                ${p.link ? `<a class="project-link" href="${p.link.url}" target="_blank" rel="noopener noreferrer">▶ ${p.link.label}</a>` : ""}
+                <div class="tag-list">${p.topics.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+              </div>
+            </article>`).join("")}
+          </div>
+        </div>`;
+      }).join("");
+    }
+    window.toggleYear = (yr) => { expanded[yr] = !expanded[yr]; renderProjects(); };
+    renderProjects();
+
+    document.getElementById("experience-list").innerHTML = EXPERIENCE.map(e => `<article class="exp-card">
+      <div class="exp-top">
+        <div><h3 class="exp-role">${e.role}</h3><p class="exp-org">${e.org}</p></div>
+        <span class="exp-badge">${e.time}</span>
+      </div>
+      <p class="exp-loc">${e.loc}</p>
+      <ul class="exp-bullets">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+    </article>`).join("");
+
+    document.getElementById("education-grid").innerHTML = EDUCATION.map(ed => `<div class="edu-card">
+      <div><h3 style="font-size:18px;font-weight:700">${ed.degree}</h3><p style="margin-top:6px;font-size:14px;color:var(--text-secondary)">${ed.inst} · ${ed.period}</p></div>
+      <p class="font-mono-num" style="margin-top:12px;font-size:14px;font-weight:700;color:var(--primary-dark)">${ed.result}</p>
+    </div>`).join("");
+
+    document.getElementById("certificates-grid").innerHTML = CERTIFICATES.map(c => `<div class="white-card">
+      <div><h3 style="font-size:16px;font-weight:700">${c.title}</h3><p style="margin-top:6px;font-size:14px;color:var(--text-secondary)">${c.issuer}</p></div>
+      ${c.url ? `<a class="project-link" style="margin-top:12px;margin-bottom:0" href="${c.url}" target="_blank" rel="noopener noreferrer">View certificate →</a>` : ""}
+    </div>`).join("");
+
+    document.getElementById("references-grid").innerHTML = [
+      { name: "Prof. Mohit Law", aff: "Machine Tool Dynamics Laboratory, Department of Mechanical Engineering, IIT Kanpur" },
+      { name: "Dr. Rahul Kumar", aff: "Assistant Professor, School of Mechanical Sciences, IIT Bhubaneswar" }
+    ].map(r => `<div class="white-card"><p class="font-display" style="font-size:18px;font-weight:700">${r.name}</p><p style="margin-top:4px;font-size:14px;color:var(--text-secondary)">${r.aff}</p></div>`).join("");
+
+    document.getElementById("resume-exp").innerHTML = EXPERIENCE.map(e => `<div style="margin-bottom:8px;font-size:12px">
+      <div style="display:flex;justify-content:space-between;gap:8px"><strong>${e.role}, ${e.org}</strong><em>${e.time}</em></div>
+      <ul>${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+    </div>`).join("");
+    document.getElementById("resume-proj").innerHTML = ["sub-250g-uav","ai-6dof-robotic-arm","parametric-4dof-arm","blade-disc-vibration"].map(id => {
+      const p = PROJECTS.find(x => x.id === id);
+      return `<div style="margin-bottom:8px;font-size:12px">
+        <div style="display:flex;justify-content:space-between;gap:8px"><strong>${p.title} ${p.link ? `<a class="resume-link" href="${p.link.url}" target="_blank" rel="noopener noreferrer">Project link</a>` : ""}</strong><em>${p.timeframe}</em></div>
+        <p>${p.description}</p>
+      </div>`;
+    }).join("");
+    document.getElementById("resume-edu").innerHTML = EDUCATION.map(ed => `<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px"><span><strong>${ed.degree}:</strong> ${ed.inst} (${ed.result})</span><span>${ed.period}</span></div>`).join("");
+    document.getElementById("resume-certs").innerHTML = CERTIFICATES.map(c => `<li><strong>${c.title}</strong>, ${c.issuer}${c.url ? ` | <a class="resume-link" href="${c.url}" target="_blank" rel="noopener noreferrer">View certificate</a>` : ""}</li>`).join("") +
+      `<li><strong>References:</strong> Prof. Mohit Law (IIT Kanpur); Dr. Rahul Kumar (IIT Bhubaneswar)</li>`;
+
+    function navigate(page) {
+      ["home", "projects", "experience"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== page);
+      });
+      document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === page);
+      });
+      history.replaceState(null, "", "#" + page);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    window.goProject = (id) => {
+      navigate("projects");
+      requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
+      });
+    };
+    document.querySelectorAll("[data-nav]").forEach(el => {
+      el.addEventListener("click", () => navigate(el.dataset.nav));
+    });
+    const initHash = location.hash.replace("#", "");
+    if (initHash === "projects" || initHash === "experience") navigate(initHash);
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 30);
+    }, { passive: true });
+
+    const pm = document.getElementById("project-modal");
+    window.openProjectModal = (id) => {
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("pm-meta").textContent = p.timeframe + (p.institution ? " · " + p.institution : "");
+      document.getElementById("pm-title").textContent = p.title;
+      document.getElementById("pm-desc").textContent = p.description;
+      document.getElementById("pm-tags").innerHTML = p.topics.map(t => `<span class="tag">${t}</span>`).join("");
+      document.getElementById("pm-link-wrap").innerHTML = p.link ? `<a class="btn-primary" style="min-height:40px;padding:8px 18px" href="${p.link.url}" target="_blank" rel="noopener noreferrer">${p.link.label} ↗</a>` : "";
+      function setSlide(idx) {
+        const item = p.gallery[idx];
+        document.getElementById("pm-img").src = item.src;
+        document.getElementById("pm-img").alt = item.caption;
+        document.getElementById("pm-caption").textContent = item.caption;
+        document.getElementById("pm-thumbs").innerHTML = p.gallery.length > 1 ? p.gallery.map((g, i) => `<button class="thumb-btn ${i === idx ? "active" : ""}" onclick="setModalSlide(${i})"><img src="${g.src}" alt="" /></button>`).join("") : "";
+      }
+      window.setModalSlide = setSlide;
+      setSlide(0);
+      pm.classList.add("open");
+    };
+    document.getElementById("pm-close").onclick = () => pm.classList.remove("open");
+    pm.onclick = () => pm.classList.remove("open");
+
+    const rm = document.getElementById("resume-modal");
+    function openResumePdf() { window.open(RESUME_PDF_URI, "_blank"); }
+    document.getElementById("open-resume-nav").onclick = openResumePdf;
+    document.getElementById("rm-close").onclick = () => rm.classList.remove("open");
+    rm.onclick = () => rm.classList.remove("open");
+
+    function downloadResume() {
+      const a = document.createElement("a");
+      a.href = RESUME_PDF_URI;
+      a.download = "Aditya_Singh_Resume.pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+    document.getElementById("hero-download-resume").onclick = downloadResume;
+    document.getElementById("modal-download-pdf").onclick = downloadResume;
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { pm.classList.remove("open"); rm.classList.remove("open"); }
+    });
+  </script>
+</body>
+</html>
